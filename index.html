@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Soal Biologi Kelas XII - PG</title>
+  <style>
+    :root {
+      --bg-base: #e0e5ec;
+      --bg-surface: #e0e5ec;
+      --text-primary: #2d3748;
+      --text-secondary: #5a677d;
+      --accent: #3b6ef6;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --heart: #e11d48;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --neu-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+      --neu-in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Neumorphic Buttons */
+    .neu-btn {
+      border: none;
+      outline: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active,
+    .neu-btn.active {
+      box-shadow: var(--neu-in-sm);
+      transform: translateY(0);
+      color: var(--accent);
+    }
+
+    .neu-btn.primary {
+      color: var(--accent);
+    }
+
+    .neu-btn.success {
+      color: var(--success);
+    }
+
+    .neu-btn.danger {
+      color: var(--danger);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mobile Quick Bar */
+    .mobile-toolbar {
+      display: none;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Question Image Frame */
+    .question-image-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      text-align: center;
+    }
+
+    .question-image-box.visible {
+      display: block;
+    }
+
+    .question-image-box img {
+      max-width: 100%;
+      max-height: 290px;
+      border-radius: 10px;
+      margin: 0 auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .img-missing-hint {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px 12px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .statement-list {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: var(--neu-in-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .statement-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .statement-roman {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 28px;
+      flex-shrink: 0;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-item:hover:not(.locked) {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .option-item.selected {
+      box-shadow: var(--neu-in);
+      border-color: rgba(59, 110, 246, 0.45);
+      color: var(--accent);
+    }
+
+    .option-item.correct {
+      box-shadow: var(--neu-in);
+      border-color: rgba(22, 163, 74, 0.55);
+      color: var(--success);
+    }
+
+    .option-item.wrong {
+      box-shadow: var(--neu-in);
+      border-color: rgba(220, 38, 38, 0.55);
+      color: var(--danger);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter,
+    .option-item.correct .option-letter,
+    .option-item.wrong .option-letter {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .option-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ready-to-Submit Banner inside Question Card */
+    .finish-prompt {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border: 1.5px solid rgba(22, 163, 74, 0.4);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .finish-prompt.visible {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .finish-prompt-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .explanation-steps {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Card Footer Nav */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stats-box {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stats-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stats-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close-mobile {
+      display: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .nav-num {
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-num:hover {
+      color: var(--accent);
+    }
+
+    .nav-num.current {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+      border: 1.5px solid rgba(59, 110, 246, 0.5);
+    }
+
+    .nav-num.answered {
+      color: var(--accent);
+      background: #dce4f2;
+    }
+
+    .nav-num.graded-correct {
+      color: var(--success);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .nav-num.graded-wrong {
+      color: var(--danger);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    /* Dedicated Result Screen (Lihat Nilai) */
+    .result-screen {
+      display: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .result-screen.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .grade-predicate {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .result-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+
+    .stat-chip {
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Welcome & Donation Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(224, 229, 236, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .popup-overlay.open .popup-card {
+      transform: scale(1);
+    }
+
+    .popup-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .popup-close-btn:hover {
+      color: var(--danger);
+    }
+
+    .popup-close-btn:active {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .popup-badge-love {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      margin-top: 10px;
+    }
+
+    .popup-badge-love svg {
+      color: var(--heart);
+      flex-shrink: 0;
+    }
+
+    .popup-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .popup-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    .popup-action-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      border-radius: 14px;
+    }
+
+    /* Security Guard Overlay (Anti-Inspect) */
+    .security-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .security-shield.active {
+      display: flex;
+    }
+
+    .security-box {
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+    }
+
+    sup, sub {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE & THUMB-FRIENDLY ERGONOMICS (< 900px)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        padding: 14px 12px 96px;
+      }
+
+      .header {
+        padding: 14px 16px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.02rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .header-actions .neu-btn {
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+
+      .mobile-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-out-sm);
+        border-radius: 16px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+      }
+
+      .mobile-progress-info {
+        flex: 1;
+      }
+
+      .mobile-progress-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+      }
+
+      .mobile-progress-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-in-sm);
+        overflow: hidden;
+      }
+
+      .mobile-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+        box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+      }
+
+      .question-text {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+
+      .statement-list {
+        font-size: 0.88rem;
+        padding: 12px 13px;
+      }
+
+      .options-list {
+        gap: 11px;
+        margin-bottom: 16px;
+      }
+
+      .option-item {
+        padding: 12px 13px;
+        gap: 11px;
+        border-radius: 13px;
+      }
+
+      .option-item:hover:not(.locked) {
+        transform: none;
+      }
+
+      .option-letter {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+
+      .option-label {
+        font-size: 0.9rem;
+      }
+
+      .card-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: rgba(224, 229, 236, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(163, 177, 198, 0.45);
+        box-shadow: 0 -4px 16px rgba(163, 177, 198, 0.35);
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 1.15fr;
+        gap: 8px;
+      }
+
+      .card-footer .neu-btn {
+        padding: 11px 8px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        background: rgba(224, 229, 236, 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+        justify-content: flex-end;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+
+      .sidebar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar .stats-box:first-child {
+        display: none;
+      }
+
+      .sidebar .stats-box:last-child {
+        max-height: 75vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        padding: 20px 16px;
+      }
+
+      .drawer-close-mobile {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+
+      .nav-num {
+        height: 40px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+  <!-- Security Guard Overlay -->
+  <div class="security-shield" id="securityShield">
+    <div class="security-box">
+      <div class="brand-icon" style="margin: 0 auto 14px; color: var(--danger);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">Akses Inspeksi Dibatasi</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">
+        Halaman ini dilindungi oleh sistem keamanan Razuhfgkruay. Tutup panel inspeksi untuk melanjutkan latihan.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pop-up Sambutan & QR Donasi -->
+  <div class="popup-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+    <div class="popup-card">
+      <button type="button" class="popup-close-btn" id="btnClosePopup" aria-label="Tutup pop-up">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="popup-badge-love">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Dibuat dengan cinta oleh Razuhfgkruay</span>
+      </div>
+
+      <h2 class="popup-title" id="popupHeading">Dukung Razuhfgkruay</h2>
+      <p class="popup-subtitle">Pindai kode QR di bawah ini jika ingin memberikan sepiring Indomie.</p>
+
+      <div class="qr-frame">
+        <img
+          src="qr-qris.jpeg"
+          alt="QR Code Donasi Razuhfgkruay"
+          draggable="false"
+          onerror="this.style.display='none'; document.getElementById('qrFallbackBox').style.display='flex';"
+        />
+        <div class="qr-fallback" id="qrFallbackBox">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-3"></path>
+            <path d="M14 20h3"></path>
+            <path d="M20 20h.01"></path>
+          </svg>
+          <span>Letakkan file <strong>qr-qris.jpeg</strong> di folder yang sama</span>
+        </div>
+      </div>
+
+      <button type="button" class="neu-btn popup-action-btn" id="btnStartQuiz">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>Mulai Latihan Soal</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container" id="appRoot">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c6.667-6 13.333 0 20-6"></path>
+            <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"></path>
+            <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"></path>
+            <path d="m17 6-2.5-2.5"></path>
+            <path d="m14 8-1-1"></path>
+            <path d="m7 18 2.5 2.5"></path>
+            <path d="m3.5 14.5.5.5"></path>
+            <path d="m20 9 .5.5"></path>
+            <path d="m6.5 12.5 1 1"></path>
+            <path d="m16.5 10.5 1 1"></path>
+            <path d="m10 16 1.5 1.5"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Latihan Biologi Kelas XII</h1>
+          <p>50 Soal &bull; Enzim, Metabolisme, Genetika &amp; Pembelahan Sel</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="neu-btn" id="btnOpenDonate" title="Buka QR Donasi & Kredit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v6h-6"></path>
+          </svg>
+          <span>QR Donasi</span>
+        </button>
+
+        <button type="button" class="neu-btn" id="btnToggleStudy" title="Tampilkan atau sembunyikan kunci & pembahasan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span id="studyBtnLabel">Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn success" id="btnHeaderGrade">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="headerGradeLabel">Lihat Nilai</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Quick Toolbar -->
+    <div class="mobile-toolbar" id="mobileToolbar">
+      <div class="mobile-progress-info">
+        <div class="mobile-progress-top">
+          <span id="mobileAnsweredLabel">0 / 50 Terjawab</span>
+          <span id="mobilePercentLabel">0%</span>
+        </div>
+        <div class="mobile-progress-bar">
+          <div class="mobile-progress-bar-fill" id="mobileProgressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="neu-btn primary" id="btnOpenNavDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Nomor</span>
+      </button>
+    </div>
+
+    <!-- Dedicated Result Screen (Lihat Nilai) -->
+    <section class="result-screen" id="resultScreen">
+      <div class="score-circle">
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-sub">Nilai Akhir</span>
+      </div>
+      <div class="grade-predicate" id="gradePredicate">Evaluasi Selesai</div>
+      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan Soal Biologi</h2>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
+        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau konsep, kunci jawaban, beserta pembahasan setiap soal, atau ulangi latihan dengan urutan soal dan pilihan acak baru.
+      </p>
+
+      <div class="result-stats-row">
+        <div class="stat-chip" style="color: var(--success);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="correctCount">0 Benar</span>
+        </div>
+        <div class="stat-chip" style="color: var(--danger);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span id="wrongCount">0 Salah</span>
+        </div>
+        <div class="stat-chip" style="color: var(--warning);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span id="emptyCount">0 Kosong</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="neu-btn primary" id="btnReviewAnswers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Tinjau Jawaban &amp; Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn danger" id="btnResetFromResult">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Ulangi &amp; Acak Soal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Quiz Content -->
+    <main class="main-grid" id="quizMainGrid">
+      <!-- Question Container -->
+      <section class="card">
+        <div class="question-meta">
+          <span class="badge" id="questionBadge">Soal 1 dari 50</span>
+          <span class="topic-tag" id="questionTopic">Pembelahan Sel</span>
+        </div>
+
+        <!-- Kotak Gambar Soal (Mendukung otomatis .png, .PNG, .jpg, .JPG, .jpeg, .JPEG) -->
+        <div class="question-image-box" id="questionImageBox">
+          <img
+            id="questionImage"
+            src=""
+            alt="Gambar Pendukung Soal Biologi"
+            draggable="false"
+          />
+          <div class="img-missing-hint" id="imgMissingHint">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span id="imgMissingFilename">Letakkan file gambar di folder yang sama</span>
+          </div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Banner otomatis muncul ketika semua soal terjawab / di soal terakhir -->
+        <div class="finish-prompt" id="finishPrompt">
+          <div class="finish-prompt-text" id="finishPromptText">
+            Semua soal telah dijawab. Siap melihat nilai akhir?
+          </div>
+          <button type="button" class="neu-btn success" id="btnPromptSeeScore">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Lihat Nilai Sekarang</span>
+          </button>
+        </div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Konsep Kunci &amp; Pembahasan</span>
+          </div>
+          <div class="formula-pill" id="formulaText"></div>
+          <div class="explanation-steps" id="explanationSteps"></div>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="neu-btn" id="btnPrev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" class="neu-btn primary" id="btnCheckSingle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Kunci &amp; Bahas</span>
+          </button>
+
+          <button type="button" class="neu-btn" id="btnNext">
+            <span id="btnNextLabel">Selanjutnya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sidebar Navigator (Drawer on Mobile) -->
+      <aside class="sidebar" id="sidebarDrawer">
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Progres Pengerjaan</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="stats-summary">
+            <span id="answeredLabel">0 / 50 Terjawab</span>
+            <span id="percentLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Navigasi Nomor Soal</span>
+            </div>
+            <button type="button" class="neu-btn danger drawer-close-mobile" id="btnCloseNavDrawer">
+              <span>Tutup</span>
+            </button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <button type="button" class="neu-btn success" id="btnDrawerSeeScore" style="flex: 1;">
+              <span>Lihat Nilai</span>
+            </button>
+            <button type="button" class="neu-btn danger" id="btnDrawerReset" style="flex: 1;">
+              <span>Acak Ulang</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         ANTI-COPY, ANTI-INSPECT & ANTI-DOWNLOAD PROTECTION
+         ========================================================= */
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K")) ||
+          (ctrlOrMeta && (key === "U" || key === "S" || key === "P" || key === "C" || key === "A" || key === "X"))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      const shieldEl = document.getElementById("securityShield");
+      function detectDevTools() {
+        const isDesktop = window.innerWidth > 900 && !("ontouchstart" in window);
+        if (!isDesktop) return;
+        const widthDiff = window.outerWidth - window.innerWidth > 170;
+        const heightDiff = window.outerHeight - window.innerHeight > 170;
+        if (widthDiff || heightDiff) {
+          shieldEl.classList.add("active");
+        } else {
+          shieldEl.classList.remove("active");
+        }
+      }
+      window.addEventListener("resize", detectDevTools);
+      setInterval(detectDevTools, 1200);
+
+      /* =========================================================
+         BANK SOAL BIOLOGI KELAS XII (k = kunci terenkripsi: (idx + 7) * 3)
+         ========================================================= */
+      const encodeKey = (idx) => (idx + 7) * 3;
+      const decodeKey = (code) => Math.round(code / 3) - 7;
+
+      /* =========================================================
+         KELOMPOK 1: SOAL DENGAN GAMBAR (1 BARIS PER SOAL)
+         imgBase akan otomatis dicoba dengan ekstensi .png, .jpg, .jpeg
+         ========================================================= */
+      const imageQuestions = [
+        { imgBase: "soal-bio-1", topic: "Gametogenesis / Oogenesis (No. 01)", q: "Perhatikan tahap Oogenesis berikut! Pada tahap Oogenesis, Oogonium dan Ovum ditunjukkan oleh ....", options: ["A-G", "A-F", "A-C", "A-D", "A-B"], k: encodeKey(0), formula: "Urutan Oogenesis: Oogonium (2n) &rarr; Oosit Primer &rarr; Oosit Sekunder &rarr; Ootid &rarr; Ovum (n)", steps: "A = Oogonium (sel induk awal 2n), B = Oosit primer, C = Oosit sekunder, D = Badan polar primer, E = Badan polar sekunder, F = Ootid, dan G = Ovum matang. Jadi Oogonium dan Ovum secara berurutan ditunjukkan oleh huruf A dan G." },
+        { imgBase: "soal-bio-3", topic: "Cara Kerja Enzim (No. 03)", q: "Perhatikan gambar berikut! Cara kerja enzim seperti yang digambarkan berikut mengikuti teori ....", options: ["Lock and key", "Mecholis", "Koshland", "Induced fit", "Menton"], k: encodeKey(0), formula: "Teori Gembok dan Anak Kunci (Lock and Key - Emil Fischer)", steps: "Pada gambar terlihat sisi aktif enzim berbentuk kaku dan sudah pas persis dengan bentuk substrat sejak awal tanpa mengalami perubahan bentuk selama reaksi berlangsung. Hal ini sesuai dengan teori Lock and Key." },
+        { imgBase: "soal-bio-11", topic: "Gametogenesis / Spermatogenesis (No. 11)", q: "Perhatikan gambar berikut! Pada tahap spermatogenesis, spermatogonium dan spermatid ditunjukkan oleh ....", options: ["A dan B", "A dan C", "A dan D", "C dan E", "C dan D"], k: encodeKey(2), formula: "Urutan Spermatogenesis: Spermatogonium (2n) &rarr; Spermatosit Primer &rarr; Spermatosit Sekunder &rarr; Spermatid &rarr; Spermatozoa (n)", steps: "A = Spermatogonium (sel induk sperma 2n), B = Spermatosit primer, C = Spermatosit sekunder, D = Spermatid (4 sel bulat hasil meiosis II yang belum berekor), dan E = Spermatozoa matang. Jadi spermatogonium dan spermatid ditunjukkan oleh A dan D." },
+        { imgBase: "soal-bio-21", topic: "Struktur DNA (No. 21)", q: "Cermati gambar sepotong DNA berikut! Nomor 1 dan 4 adalah ....", options: ["Gula deoksiribosa dan Timin", "Fosfat dan Timin", "Gula deoksiribosa dan Guanin", "Fosfat dan Guanin", "Gula deoksiribosa dan Sitosin"], k: encodeKey(1), formula: "Nukleotida DNA = Fosfat + Gula Deoksiribosa + Basa Nitrogen (A=T, G&equiv;C)", steps: "Simbol lingkaran (nomor 1) merupakan gugus fosfat, simbol segilima (nomor 2) adalah gula deoksiribosa, dan basa nitrogen nomor 4 berpasangan secara komplementer dengan simbol 'a' (Adenin) sehingga nomor 4 adalah Timin." },
+        { imgBase: "soal-bio-30", topic: "Pembelahan Mitosis (No. 30)", q: "Perhatikan gambar tahapan pembelahan mitosis di bawah ini! Urutan tahapan mitosis yang benar adalah ....", options: ["1-2-3-4", "2-1-4-3", "2-3-1-4", "2-4-1-3", "1-4-3-2"], k: encodeKey(1), formula: "Tahapan Mitosis: Profase &rarr; Metafase &rarr; Anafase &rarr; Telofase (PMAT)", steps: "Gambar 2 adalah Profase (kromosom memadat tersebar acak), Gambar 1 adalah Metafase (kromosom berjajar di bidang ekuator), Gambar 4 adalah Anafase (kromatid ditarik ke kutub berlawanan), dan Gambar 3 adalah Telofase (terbentuk lekukan sitokinesis). Urutannya adalah 2-1-4-3." },
+        { imgBase: "soal-bio-38", topic: "Bentuk Kromosom (No. 38)", q: "Perhatikan gambar di samping! Bentuk kromosom metasentrik dan telosentrik ditunjukkan oleh nomor ....", options: ["2 dan 3", "1 dan 3", "3 dan 4", "1 dan 4", "2 dan 4"], k: encodeKey(2), formula: "Letak Sentromer: Metasentrik (tengah), Submetasentrik (agak ke tengah), Akrosentrik (dekat ujung), Telosentrik (di ujung)", steps: "Nomor 1 = Akrosentrik, Nomor 2 = Submetasentrik, Nomor 3 = Metasentrik (sentromer tepat di tengah membagi dua lengan sama panjang), dan Nomor 4 = Telosentrik (sentromer tepat di ujung kromosom). Jadi metasentrik dan telosentrik adalah nomor 3 dan 4." },
+        { imgBase: "soal-bio-43", topic: "Respirasi Aerob / Glikolisis (No. 43)", q: "Perhatikan gambar berikut! Gambar tersebut menunjukkan proses ....", options: ["Dekarboksilasi oksidatif", "Glikolisis", "Siklus krebs", "Respirasi", "Transfer elektron"], k: encodeKey(1), formula: "Glikolisis: 1 Glukosa (6C) &rarr; 2 Asam Piruvat (3C) + 2 ATP + 2 NADH", steps: "Bagan memperlihatkan pemecahan satu molekul glukosa (6 atom karbon) menjadi dua jalur senyawa 3 karbon hingga menghasilkan dua molekul asam piruvat di sitoplasma, yang merupakan tahapan glikolisis." },
+        { imgBase: "soal-bio-45", topic: "Praktikum Enzim Katalase (No. 45)", q: "Perhatikan tabel pengamatan percobaan enzim katalase di bawah ini! Berdasarkan hasil pengamatan di atas dapat disimpulkan bahwa enzim katalase dapat bekerja pada lingkungan ....", options: ["Asam", "Basa", "Panas", "Netral", "Spesifik"], k: encodeKey(3), formula: "Faktor pH Enzim Katalase (pH Optimum &approx; 7 / Netral)", steps: "Pada baris ke-5 tabel (perlakuan Netral), terbentuk gelembung gas oksigen paling banyak (+++) dan nyala bara api paling terang (++), membuktikan bahwa enzim katalase bekerja optimal pada lingkungan netral." }
+      ];
+
+      /* =========================================================
+         KELOMPOK 2: SOAL TANPA GAMBAR (SOAL BIOLOGI KELAS XII)
+         ========================================================= */
+      const textQuestions = [
+        {
+          topic: "Pembelahan Meiosis (No. 02)",
+          q: "Seorang peneliti menemukan empat sel anak dengan komposisi genetik berbeda satu sama lain. Pembelahan apa yang paling mungkin terjadi?",
+          options: ["Mitosis", "Amitosis", "Meiosis", "Pembelahan biner", "Fusi sel"],
+          k: encodeKey(2),
+          formula: "Ciri Meiosis: Menghasilkan 4 Sel Haploid (n) Bervariasi",
+          steps: "Pembelahan meiosis menghasilkan 4 sel anakan haploid (n) yang sifat genetiknya berbeda satu sama lain akibat peristiwa pindah silang (crossing over) pada profase I dan pemisahan acak kromosom homolog."
+        },
+        {
+          topic: "Praktikum Isolasi DNA (No. 04)",
+          q: "Pada praktikum isolasi DNA buah, fungsi larutan deterjen adalah ....",
+          options: [
+            "Mengendapkan DNA",
+            "Memecah membran sel dan inti",
+            "Menstabilkan DNA",
+            "Mengikat ion magnesium",
+            "Menghancurkan protein histon"
+          ],
+          k: encodeKey(1),
+          formula: "Lisis Membran Sel &amp; Inti (Fosfolipid Bilayer)",
+          steps: "Membran sel dan membran inti tersusun atas lapisan ganda lemak (fosfolipid). Deterjen berfungsi melarutkan lemak tersebut sehingga membran sel dan inti pecah (lisis) dan DNA dapat keluar ke dalam larutan."
+        },
+        {
+          topic: "Respirasi Seluler Aerob (No. 05)",
+          q: "Urutan tahapan respirasi sel yang benar adalah ....",
+          options: [
+            "Glikolisis, transpor elektron, daur krebs",
+            "Glikolisis, daur krebs, transpor elektron",
+            "Daur krebs, glikolisis, transpor elektron",
+            "Daur krebs, transpor elektron, glikolisis",
+            "Transpor elektron, daur krebs, glikolisis"
+          ],
+          k: encodeKey(1),
+          formula: "Glikolisis &rarr; (Dekarboksilasi Oksidatif) &rarr; Daur Krebs &rarr; Transpor Elektron",
+          steps: "Respirasi seluler aerob diawali pemecahan glukosa melalui glikolisis di sitoplasma, dilanjutkan dekarboksilasi oksidatif dan daur Krebs di matriks mitokondria, lalu diakhiri transpor elektron di krista mitokondria."
+        },
+        {
+          topic: "Genetika / Dominansi (No. 06)",
+          q: "Jika alel A dominan terhadap a, maka individu Aa memiliki fenotipe ....",
+          options: [
+            "Sama seperti aa",
+            "Lebih mendominasi a",
+            "Sama seperti AA",
+            "Berbeda dengan AA",
+            "Tidak dapat ditentukan"
+          ],
+          k: encodeKey(2),
+          formula: "Hukum Dominansi Penuh (Genotipe AA dan Aa = Fenotipe Dominan)",
+          steps: "Pada dominansi penuh, alel dominan (A) menutupi penuh ekspresi sifat alel resesif (a), sehingga individu heterozigot (Aa) memunculkan fenotipe yang sama seperti individu homozigot dominan (AA)."
+        },
+        {
+          topic: "Substansi Genetika (No. 07)",
+          q: "Bagian materi genetik yang berupa sepenggal DNA dan menentukan suatu sifat disebut ....",
+          options: ["Kromosom", "Gen", "DNA", "RNA", "Alel"],
+          k: encodeKey(1),
+          formula: "Gen = Segmen DNA Pengode Sifat",
+          steps: "Gen adalah segmen atau sepenggal untaian DNA pada kromosom yang membawa informasi genetik untuk sintesis protein dan menentukan ekspresi sifat tertentu pada makhluk hidup."
+        },
+        {
+          topic: "Metabolisme Sel (No. 08)",
+          q: "Dalam kehidupan sehari-hari, manusia, hewan dan tumbuhan melakukan berbagai proses metabolisme. Kegiatan metabolisme yang tidak termasuk anabolisme adalah ....",
+          options: [
+            "Reaksi terang",
+            "Respirasi aerob",
+            "Polimerisasi",
+            "Desimilasi",
+            "Asimilasi"
+          ],
+          k: encodeKey(1),
+          formula: "Anabolisme (Penyusunan) vs Katabolisme (Penguraian)",
+          steps: "Anabolisme merupakan reaksi penyusunan senyawa kompleks dari senyawa sederhana (seperti reaksi terang fotosintesis, polimerisasi, dan asimilasi). Sebaliknya, respirasi aerob merupakan contoh utama katabolisme karena memecah glukosa menjadi energi."
+        },
+        {
+          topic: "Fotosintesis / Reaksi Terang (No. 09)",
+          q: "Reaksi yang terjadi pada fotosintesis sebagai berikut.<div class=\"statement-list\"><div class=\"statement-row\"><span class=\"statement-roman\">1.</span><span>Terjadi penangkapan energi cahaya</span></div><div class=\"statement-row\"><span class=\"statement-roman\">2.</span><span>Terbentuknya amilum</span></div><div class=\"statement-row\"><span class=\"statement-roman\">3.</span><span>Berlangsung di Grana</span></div><div class=\"statement-row\"><span class=\"statement-roman\">4.</span><span>Terbentuk ATP</span></div><div class=\"statement-row\"><span class=\"statement-roman\">5.</span><span>Berlangsung di stroma</span></div></div><br/>Proses yang terjadi pada reaksi terang adalah ....",
+          options: [
+            "1), 3), 4)",
+            "1), 2), 3)",
+            "2), 3), 4)",
+            "3), 4), 5)",
+            "1), 3), 5)"
+          ],
+          k: encodeKey(0),
+          formula: "Reaksi Terang (Grana): Penangkapan Cahaya, Fotolisis Air, ATP &amp; NADPH",
+          steps: "Reaksi terang berlangsung di membran tilakoid (grana) dengan menangkap energi cahaya untuk menghasilkan ATP, NADPH, dan O<sub>2</sub> (pernyataan 1, 3, dan 4). Pembentukan amilum dan proses di stroma (2 dan 5) terjadi pada reaksi gelap."
+        },
+        {
+          topic: "Pembelahan Meiosis (No. 10)",
+          q: "Pindah silang (crossing over) hanya terjadi pada pembelahan ....",
+          options: [
+            "Metafase mitosis",
+            "Anafase mitosis",
+            "Profase I meiosis",
+            "Telofase mitosis",
+            "Anafase II meiosis"
+          ],
+          k: encodeKey(2),
+          formula: "Crossing Over &rarr; Subfase Pakiten pada Profase I Meiosis",
+          steps: "Pindah silang (pertukaran segmen kromatid antarkromosom homolog) hanya terjadi pada pembelahan meiosis tahap Profase I (khususnya subfase pakiten) untuk menghasilkan variasi genetik gamet."
+        },
+        {
+          topic: "Fotosintesis / Reaksi Gelap (No. 12)",
+          q: "Bahan yang diperlukan pada fase gelap fotosintesis yang dihasilkan selama reaksi terang adalah ....",
+          options: [
+            "Air dan NADPH2",
+            "Karbon dioksida",
+            "ATP dan NADPH2",
+            "Air dan PGAL",
+            "Oksigen dan ATP"
+          ],
+          k: encodeKey(2),
+          formula: "Produk Reaksi Terang &rarr; Reaksi Gelap: ATP dan NADPH<sub>2</sub>",
+          steps: "Reaksi terang menghasilkan O<sub>2</sub> (dilepas ke udara) serta energi kimia berupa ATP dan NADPH<sub>2</sub> yang disalurkan ke stroma untuk menggerakkan siklus Calvin (reaksi gelap)."
+        },
+        {
+          topic: "Praktikum Isolasi DNA (No. 13)",
+          q: "Alkohol dingin digunakan pada isolasi DNA karena ....",
+          options: [
+            "Menghancurkan lipid sel",
+            "Mengendapkan DNA dari larutan",
+            "Melarutkan protein",
+            "Mempercepat reaksi enzim",
+            "Menjaga pH"
+          ],
+          k: encodeKey(1),
+          formula: "Presipitasi DNA dengan Etanol / Alkohol Dingin",
+          steps: "DNA larut dalam air tetapi tidak larut dalam alkohol dingin. Penambahan alkohol dingin menyebabkan molekul DNA memisahkan diri dari air, menggumpal, dan mengendap membentuk benang-benang putih halus."
+        },
+        {
+          topic: "Pembelahan Mitosis (No. 14)",
+          q: "Seorang siswa mengalami luka pada lengan. Luka tersebut sembuh dalam satu minggu. Selama masa penyembuhan, jaringan kulit mengalami peningkatan aktivitas pembelahan sel. Kesimpulan paling tepat adalah ....",
+          options: [
+            "Sel kulit melakukan meiosis untuk menggantikan jaringan",
+            "Sel yang rusak mati dan digantikan oleh sel baru hasil mitosis",
+            "Sel membelah tanpa membentuk kromosom",
+            "Luka sembuh tanpa melibatkan pembelahan sel",
+            "Sel membelah menjadi empat bagian"
+          ],
+          k: encodeKey(1),
+          formula: "Regenerasi Sel Tubuh (Somatik) = Pembelahan Mitosis",
+          steps: "Sel kulit merupakan sel somatik (tubuh). Saat terjadi luka, sel-sel sehat di sekitar luka melakukan pembelahan mitosis untuk menghasilkan sel-sel baru yang identik guna menggantikan jaringan yang rusak."
+        },
+        {
+          topic: "Struktur Nukleotida DNA (No. 15)",
+          q: "Struktur DNA tersusun atas nukleotida yang terdiri dari ....",
+          options: [
+            "Basa nitrogen, ribosa, fosfat",
+            "Basa nitrogen, deoksiribosa, fosfat",
+            "Adenin, timin, ribosa",
+            "Guanin, sitosin, ribosa",
+            "Timin, ribosa, fosfat"
+          ],
+          k: encodeKey(1),
+          formula: "1 Nukleotida DNA = Basa Nitrogen + Gula Deoksiribosa + Gugus Fosfat",
+          steps: "Setiap unit nukleotida penyusun rantai DNA (Deoxyribonucleic Acid) tersusun atas tiga komponen utama: basa nitrogen (A, T, G, atau C), gula pentosa deoksiribosa, dan gugus fosfat."
+        },
+        {
+          topic: "Praktikum Enzim Katalase (No. 16)",
+          q: "Pada praktikum, terbentuknya gelembung saat H<sub>2</sub>O<sub>2</sub> diteteskan ke hati atau kentang menunjukkan ....",
+          options: [
+            "Terjadi fermentasi",
+            "Reaksi kimia tidak berlangsung",
+            "Ada pembentukan gas nitrogen",
+            "Enzim katalase aktif bekerja",
+            "Terjadi denaturasi"
+          ],
+          k: encodeKey(3),
+          formula: "2H<sub>2</sub>O<sub>2</sub> &xrightarrow{katalase} 2H<sub>2</sub>O + O<sub>2</sub> (gelembung gas)",
+          steps: "Munculnya gelembung gas oksigen (O<sub>2</sub>) membuktikan bahwa enzim katalase di dalam sel hati maupun kentang aktif bekerja menguraikan hidrogen peroksida (H<sub>2</sub>O<sub>2</sub>)."
+        },
+        {
+          topic: "Pembelahan Mitosis (No. 17)",
+          q: "Jumlah sel yang dihasilkan dari proses mitosis adalah ....",
+          options: ["Satu sel", "Dua sel", "Tiga sel", "Empat sel", "Enam sel"],
+          k: encodeKey(1),
+          formula: "Mitosis: 1 Sel Induk (2n) &rarr; 2 Sel Anakan (2n)",
+          steps: "Satu kali proses pembelahan mitosis menghasilkan dua sel anakan diploid (2n) yang identik secara genetik dengan sel induknya."
+        },
+        {
+          topic: "Pembelahan Meiosis (No. 18)",
+          q: "Jika meiosis tidak terjadi pada organisme, maka dampak yang paling serius adalah ....",
+          options: [
+            "Sel tubuh tidak dapat beregenerasi",
+            "Organisme tidak dapat tumbuh menjadi dewasa",
+            "Tidak terjadi pembentukan gamet sehingga reproduksi seksual tidak mungkin",
+            "Jumlah kromosom pada sel tubuh berkurang setengah",
+            "Sintesis protein tidak berlangsung"
+          ],
+          k: encodeKey(2),
+          formula: "Fungsi Meiosis: Pembentukan Sel Kelamin / Gamet (n)",
+          steps: "Meiosis berperan mereduksi jumlah kromosom menjadi haploid (n) saat pembentukan gamet (sperma dan ovum). Tanpa meiosis, sel gamet tidak terbentuk sehingga reproduksi seksual tidak dapat terjadi."
+        },
+        {
+          topic: "Perbedaan Mitosis & Meiosis (No. 19)",
+          q: "Pernyataan yang BENAR mengenai perbedaan mitosis dan meiosis adalah ....",
+          options: [
+            "Mitosis menghasilkan 4 sel, meiosis 2 sel",
+            "Mitosis menurunkan jumlah kromosom, meiosis mempertahankan",
+            "Mitosis berfungsi menghasilkan gamet, meiosis untuk pertumbuhan",
+            "Mitosis tidak menghasilkan variasi genetik, meiosis menghasilkan",
+            "Mitosis terjadi pada gamet, meiosis pada sel tubuh"
+          ],
+          k: encodeKey(3),
+          formula: "Mitosis = Identik (Tanpa Variasi) &nbsp;|&nbsp; Meiosis = Variasi Genetik",
+          steps: "Mitosis menghasilkan 2 sel anakan yang identik dengan induknya (tidak ada variasi genetik), sedangkan meiosis menghasilkan 4 sel anakan yang bervariasi secara genetik akibat pindah silang."
+        },
+        {
+          topic: "Struktur Enzim (No. 20)",
+          q: "Komponen enzim kompleks terdiri atas .... dan ....",
+          options: [
+            "Apoenzim dan gugus prostetik",
+            "Katabolisme dan anabolisme",
+            "Holoenzim dan gugus prostetik",
+            "Apoenzim dan kofaktor",
+            "Apoenzim dan holoenzim"
+          ],
+          k: encodeKey(0),
+          formula: "Holoenzim (Enzim Lengkap) = Apoenzim (Protein) + Gugus Prostetik / Kofaktor (Non-Protein)",
+          steps: "Enzim kompleks atau holoenzim tersusun atas dua bagian utama yaitu apoenzim (komponen protein) dan gugus prostetik/kofaktor (komponen non-protein sebagai aktivator). Dalam kurikulum Biologi SMA, pasangan definisi bakunya adalah apoenzim dan gugus prostetik."
+        },
+        {
+          topic: "Faktor Kerja Enzim / Suhu (No. 22)",
+          q: "Pada percobaan suhu, reaksi paling optimal umumnya terjadi pada suhu ....",
+          options: [
+            "0&ndash;5&deg;C",
+            "10&ndash;15&deg;C",
+            "30&ndash;40&deg;C",
+            "60&ndash;80&deg;C",
+            "&gt;90&deg;C"
+          ],
+          k: encodeKey(2),
+          formula: "Suhu Optimum Enzim Tubuh: 30&deg;C &ndash; 40&deg;C (sekitar 37&deg;C)",
+          steps: "Enzim pada manusia dan hewan bekerja paling optimal pada kisaran suhu fisiologis tubuh yakni 30&ndash;40&deg;C. Pada suhu terlalu rendah enzim menjadi tidak aktif, sedangkan di atas 60&deg;C enzim mengalami kerusakan (denaturasi)."
+        },
+        {
+          topic: "Pembelahan Sel & Regenerasi (No. 23)",
+          q: "Pembelahan sel diperlukan pada proses penyembuhan luka karena ....",
+          options: [
+            "Menghasilkan energi",
+            "Membentuk sel baru untuk menggantikan sel yang rusak",
+            "Mengurangi jumlah sel mati",
+            "Membuat sel menjadi lebih kecil",
+            "Menghilangkan bakteri"
+          ],
+          k: encodeKey(1),
+          formula: "Mitosis &rarr; Perbanyakan Sel untuk Mengganti Jaringan Rusak",
+          steps: "Saat jaringan terluka, sel-sel di sekitar luka membelah secara mitosis untuk membentuk sel-sel baru yang menggantikan sel yang rusak atau mati sehingga jaringan pulih kembali."
+        },
+        {
+          topic: "Sintesis Protein / Kodon (No. 24)",
+          q: "Kodon AUG pada proses translasi berfungsi sebagai ....",
+          options: [
+            "Stop codon",
+            "Kodon pengganda",
+            "Kodon awal (start)",
+            "Kodon untuk berhenti transkripsi",
+            "Kodon untuk asam amino triptofan"
+          ],
+          k: encodeKey(2),
+          formula: "Start Codon = AUG (Metionin) &nbsp;|&nbsp; Stop Codon = UAA, UAG, UGA",
+          steps: "Kodon AUG pada mRNA berperan sebagai kodon awal (start codon) yang memulai proses penerjemahan (translasi) di ribosom sekaligus mengode asam amino metionin."
+        },
+        {
+          topic: "Metabolisme Sel (No. 25)",
+          q: "Penguraian molekul kompleks menjadi molekul yang paling sederhana disebut ....",
+          options: [
+            "Anabolisme",
+            "Katabolisme",
+            "Biokatalisator",
+            "Metabolisme",
+            "Enzim"
+          ],
+          k: encodeKey(1),
+          formula: "Katabolisme = Reaksi Penguraian / Pemecahan Senyawa Kompleks",
+          steps: "Katabolisme adalah rangkaian reaksi metabolisme yang menguraikan senyawa organik kompleks menjadi senyawa yang lebih sederhana dan menghasilkan energi."
+        },
+        {
+          topic: "Substansi Genetika (No. 26)",
+          q: "Molekul DNA panjang yang mengandung sebagian atau seluruh informasi genetik organisme disebut ....",
+          options: ["Ribosom", "RNA", "Kromosom", "Lokus", "Sitoplasma"],
+          k: encodeKey(2),
+          formula: "Kromosom = Untaian DNA Panjang + Protein Histon",
+          steps: "Kromosom adalah struktur padat di dalam inti sel yang tersusun atas molekul DNA panjang yang melilit protein histon dan menyimpan informasi genetik organisme."
+        },
+        {
+          topic: "Fungsi Enzim Katalase (No. 27)",
+          q: "Mengapa enzim katalase sangat diperlukan bagi sel?",
+          options: [
+            "Karena H<sub>2</sub>O<sub>2</sub> bersifat racun bagi sel",
+            "Karena membantu sintesis protein",
+            "Untuk mengubah glukosa",
+            "Untuk pembentukan energi",
+            "Untuk fotosintesis"
+          ],
+          k: encodeKey(0),
+          formula: "Detoksifikasi Hidrogen Peroksida (H<sub>2</sub>O<sub>2</sub>)",
+          steps: "Metabolisme sel menghasilkan senyawa sampingan hidrogen peroksida (H<sub>2</sub>O<sub>2</sub>) yang bersifat racun (toksik). Enzim katalase segera menguraikannya menjadi air (H<sub>2</sub>O) dan oksigen (O<sub>2</sub>) yang aman bagi sel."
+        },
+        {
+          topic: "Tahapan Sintesis Protein (No. 28)",
+          q: "Kegiatan sintesis protein terjadi peristiwa berikut.<div class=\"statement-list\"><div class=\"statement-row\"><span class=\"statement-roman\">1.</span><span>RNA-d melekat pada ribosom</span></div><div class=\"statement-row\"><span class=\"statement-roman\">2.</span><span>RNA-d keluar ke sitoplasma</span></div><div class=\"statement-row\"><span class=\"statement-roman\">3.</span><span>Sintesis RNA-d di sepanjang rantai sense DNA</span></div><div class=\"statement-row\"><span class=\"statement-roman\">4.</span><span>RNA-t mengangkut asam amino sesuai pesanan</span></div><div class=\"statement-row\"><span class=\"statement-roman\">5.</span><span>Merakit rantai polipeptida</span></div></div><br/>Urutan langkah-langkah sintesis protein yang benar adalah ....",
+          options: [
+            "1-2-3-4-5",
+            "1-2-4-3-5",
+            "1-3-2-4-5",
+            "3-2-1-4-5",
+            "3-4-1-2-5"
+          ],
+          k: encodeKey(3),
+          formula: "Transkripsi (Nukleus) &rarr; mRNA ke Sitoplasma &rarr; Translasi (Ribosom)",
+          steps: "Urutan yang benar: (3) transkripsi mencetak RNA-d dari DNA sense di inti sel, (2) RNA-d keluar menuju sitoplasma, (1) RNA-d melekat pada ribosom, (4) RNA-t membawa asam amino sesuai kodon, dan (5) merakit rantai polipeptida. Urutannya adalah 3-2-1-4-5."
+        },
+        {
+          topic: "Pembelahan Meiosis (No. 29)",
+          q: "Meiosis sangat penting terjadi dalam proses ....",
+          options: [
+            "Regenerasi sel kulit",
+            "Penyembuhan luka",
+            "Pembentukan sel kelamin",
+            "Pertumbuhan rambut",
+            "Pembentukan jaringan otot"
+          ],
+          k: encodeKey(2),
+          formula: "Meiosis &rarr; Gametogenesis (Spermatogenesis &amp; Oogenesis)",
+          steps: "Pembelahan meiosis berlangsung pada organ reproduksi untuk membentuk sel kelamin (gamet) haploid, sedangkan regenerasi kulit, penyembuhan luka, pertumbuhan rambut, dan otot berlangsung secara mitosis."
+        },
+        {
+          topic: "Pembelahan Reduksi (No. 31)",
+          q: "Pembelahan yang menghasilkan sel anak dengan jumlah kromosom setengah dari induknya adalah ....",
+          options: [
+            "Amitosis",
+            "Mitosis",
+            "Meiosis",
+            "Endoreduplikasi",
+            "Fusi sel"
+          ],
+          k: encodeKey(2),
+          formula: "Pembelahan Reduksi: Diploid (2n) &rarr; Haploid (n)",
+          steps: "Meiosis disebut juga pembelahan reduksi karena mereduksi jumlah kromosom sel anak menjadi setengah dari jumlah kromosom sel induknya (dari 2n menjadi n)."
+        },
+        {
+          topic: "Katabolisme / Reaksi Katalase (No. 32)",
+          q: "Reaksi penguraian H<sub>2</sub>O<sub>2</sub> oleh katalase termasuk reaksi ....",
+          options: [
+            "Anabolisme",
+            "Sintesis",
+            "Oksidasi&ndash;reduksi",
+            "Katabolisme",
+            "Fermentasi"
+          ],
+          k: encodeKey(3),
+          formula: "Penguraian Senyawa Kompleks menjadi Sederhana = Katabolisme",
+          steps: "Reaksi penguraian molekul H<sub>2</sub>O<sub>2</sub> menjadi molekul yang lebih sederhana (H<sub>2</sub>O dan O<sub>2</sub>) disertai pelepasan energi termasuk golongan reaksi katabolisme."
+        },
+        {
+          topic: "Sifat-Sifat Enzim (No. 33)",
+          q: "Usus halus menghasilkan enzim maltase dan lipase. Maltase hanya mampu mengubah maltosa menjadi glukosa, sedangkan lipase hanya mampu mengubah lemak menjadi asam lemak dan gliserol. Dari prinsip ini maka sifat enzim adalah ....",
+          options: [
+            "Enzim mempercepat terbentuknya produk",
+            "Enzim ikut bekerja dalam suatu reaksi",
+            "Bekerja khusus atau spesifik",
+            "Bekerja untuk semua substrat",
+            "Enzim dapat menggumpal"
+          ],
+          k: encodeKey(2),
+          formula: "Sifat Enzim: Satu Enzim untuk Satu Substrat (Spesifik)",
+          steps: "Sisi aktif enzim hanya cocok dengan substrat tertentu saja (maltase khusus untuk maltosa, lipase khusus untuk lemak), sehingga enzim memiliki sifat bekerja secara khusus atau spesifik."
+        },
+        {
+          topic: "Pembelahan Mitosis (No. 34)",
+          q: "Pembelahan sel yang menghasilkan dua sel anak identik secara genetik adalah ....",
+          options: [
+            "Meiosis",
+            "Amitosis",
+            "Fragmentasi",
+            "Mitosis",
+            "Endomitosis"
+          ],
+          k: encodeKey(3),
+          formula: "Mitosis &rarr; 2 Sel Anakan Diploid (2n) Identik",
+          steps: "Mitosis adalah pembelahan sel eukariotik yang menghasilkan dua sel anakan dengan komposisi genetik dan jumlah kromosom yang identik dengan sel induknya."
+        },
+        {
+          topic: "Inhibitor Enzim (No. 35)",
+          q: "Pada praktikum, jika enzim katalase ditambahkan inhibitor, maka ....",
+          options: [
+            "Reaksi semakin cepat",
+            "Tidak ada perubahan",
+            "Aktivitas enzim menurun",
+            "Menghasilkan lebih banyak oksigen",
+            "Enzim berubah menjadi substrat"
+          ],
+          k: encodeKey(2),
+          formula: "Inhibitor = Zat Penghambat Kerja Enzim",
+          steps: "Inhibitor menghambat ikatan antara enzim dan substrat (baik secara kompetitif maupun nonkompetitif), sehingga aktivitas enzim katalase menurun."
+        },
+        {
+          topic: "Katabolisme Karbohidrat, Lemak & Protein (No. 36)",
+          q: "Senyawa kimia yang dihasilkan oleh katabolisme karbohidrat, lemak, dan protein yang selanjutnya memasuki rangkaian reaksi dalam siklus krebs adalah ....",
+          options: [
+            "Asam sitrat",
+            "Asam piruvat",
+            "Asetil ko-A",
+            "Gliseraldehid",
+            "Oksaloasetat"
+          ],
+          k: encodeKey(2),
+          formula: "Titik Temu Katabolisme Karbohidrat, Lemak &amp; Protein = Asetil Ko-A",
+          steps: "Pemecahan karbohidrat (melalui piruvat), lemak (melalui beta-oksidasi asam lemak), maupun protein (melalui deaminasi asam amino) bermuara pada pembentukan Asetil Ko-A sebelum masuk ke siklus Krebs."
+        },
+        {
+          topic: "Praktikum Enzim Katalase (No. 37)",
+          q: "Tujuan utama praktikum enzim katalase adalah ....",
+          options: [
+            "Menentukan kadar glukosa dalam jaringan",
+            "Mengamati pengaruh faktor luar terhadap kerja katalase",
+            "Menguji difusi oksigen dalam air",
+            "Mengamati proses fermentasi",
+            "Membuktikan fotosintesis pada daun hijau"
+          ],
+          k: encodeKey(1),
+          formula: "Variabel Praktikum Katalase: Suhu &amp; Derajat Keasaman (pH)",
+          steps: "Praktikum enzim katalase menggunakan ekstrak hati/kentang dengan perlakuan panas, dingin, asam, dan basa bertujuan mengamati pengaruh faktor lingkungan luar (suhu dan pH) terhadap kecepatan kerja enzim."
+        },
+        {
+          topic: "Anabolisme / Glikogenesis (No. 39)",
+          q: "Seorang atlet membutuhkan energi dalam jumlah besar saat bertanding. Dalam tubuhnya terjadi penyusunan glikogen dari glukosa untuk menyimpan cadangan energi. Proses ini termasuk ke dalam ....",
+          options: [
+            "Katabolisme",
+            "Respirasi",
+            "Dekomposisi",
+            "Disimilasi",
+            "Anabolisme"
+          ],
+          k: encodeKey(4),
+          formula: "Glikogenesis (Glukosa &rarr; Glikogen) = Anabolisme",
+          steps: "Proses penyusunan molekul kompleks (polisakarida glikogen) dari molekul-molekul sederhana (monosakarida glukosa) dengan membutuhkan energi disebut anabolisme."
+        },
+        {
+          topic: "Uji Gas Oksigen Katalase (No. 40)",
+          q: "Untuk memastikan bahwa gelembung yang terbentuk adalah oksigen, siswa dapat melakukan ....",
+          options: [
+            "Uji gas dengan bara api",
+            "Uji benedict",
+            "Uji biuret",
+            "Uji amilum",
+            "Uji nyala api biru"
+          ],
+          k: encodeKey(0),
+          formula: "Indikator Oksigen (O<sub>2</sub>): Bara Api Menyala Terang",
+          steps: "Oksigen bersifat membantu pembakaran. Ketika lidi membara dimasukkan ke dalam tabung reaksi berisi gelembung hasil reaksi katalase, bara api akan kembali menyala terang."
+        },
+        {
+          topic: "Fotosintesis / Siklus Calvin (No. 41)",
+          q: "Dalam siklus Calvin (reaksi gelap fotosintesis), molekul karbon diubah menjadi produk organik yang dapat digunakan oleh tumbuhan maupun manusia. Hasil akhir utama dari reaksi ini adalah ....",
+          options: [
+            "Asam sitrat",
+            "Asetil ko-A",
+            "Asam laktat",
+            "Asam piruvat",
+            "Glukosa"
+          ],
+          k: encodeKey(4),
+          formula: "Siklus Calvin: Fiksasi CO<sub>2</sub> + ATP + NADPH &rarr; Glukosa (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)",
+          steps: "Melalui tahap fiksasi karbon, reduksi, dan regenerasi RuBP pada siklus Calvin (reaksi gelap), CO<sub>2</sub> diubah menjadi senyawa karbohidrat utama berupa glukosa."
+        },
+        {
+          topic: "Pengamatan Mitosis Ujung Akar (No. 42)",
+          q: "Seorang siswa mengamati jaringan ujung akar bawang yang aktif membelah. Ia melihat kromatid saudara ditarik menuju kutub berlawanan. Proses ini menunjukkan bahwa ....",
+          options: [
+            "Meiosis I sedang berlangsung",
+            "Mitosis terjadi pada metafase",
+            "Mitosis berada pada anafase",
+            "Meiosis terjadi pada profase I",
+            "Meiosis terjadi pada metafase II"
+          ],
+          k: encodeKey(2),
+          formula: "Ciri Anafase Mitosis: Kromatid Saudara Menuju Kutub Berlawanan",
+          steps: "Jaringan meristem ujung akar mengalami pembelahan mitosis. Peristiwa terpisahnya kromatid saudara dan pergerakannya menuju kutub sel yang berlawanan merupakan ciri khas tahap anafase."
+        },
+        {
+          topic: "Dekarboksilasi Oksidatif (No. 44)",
+          q: "Proses respirasi sel menghasilkan produk berikut.<div class=\"statement-list\"><div class=\"statement-row\"><span class=\"statement-roman\">1.</span><span>Asam piruvat</span></div><div class=\"statement-row\"><span class=\"statement-roman\">2.</span><span>Asetil ko-A</span></div><div class=\"statement-row\"><span class=\"statement-roman\">3.</span><span>Oksaloasetat</span></div><div class=\"statement-row\"><span class=\"statement-roman\">4.</span><span>ATP</span></div><div class=\"statement-row\"><span class=\"statement-roman\">5.</span><span>NADH</span></div><div class=\"statement-row\"><span class=\"statement-roman\">6.</span><span>FADH2</span></div></div><br/>Yang dihasilkan pada tahap dekarboksilasi oksidatif ditunjukkan pada nomor ....",
+          options: [
+            "1) dan 4)",
+            "1) dan 5)",
+            "2) dan 5)",
+            "2) dan 6)",
+            "3) dan 6)"
+          ],
+          k: encodeKey(2),
+          formula: "2 Asam Piruvat &rarr; 2 Asetil Ko-A + 2 CO<sub>2</sub> + 2 NADH",
+          steps: "Pada tahap dekarboksilasi oksidatif di matriks mitokondria, asam piruvat diubah menjadi Asetil ko-A (nomor 2) disertai pelepasan CO<sub>2</sub> dan pembentukan NADH (nomor 5)."
+        },
+        {
+          topic: "Reaksi Enzim Katalase (No. 46)",
+          q: "Enzim katalase bekerja menguraikan hidrogen peroksida (H<sub>2</sub>O<sub>2</sub>) menjadi ....",
+          options: [
+            "CO<sub>2</sub> dan air",
+            "Oksigen dan CO<sub>2</sub>",
+            "Oksigen dan air",
+            "Air dan energi",
+            "Glukosa dan oksigen"
+          ],
+          k: encodeKey(2),
+          formula: "2H<sub>2</sub>O<sub>2</sub> &xrightarrow{katalase} O<sub>2</sub> + 2H<sub>2</sub>O",
+          steps: "Enzim katalase menguraikan senyawa beracun hidrogen peroksida (H<sub>2</sub>O<sub>2</sub>) menjadi gas oksigen (O<sub>2</sub>) dan air (H<sub>2</sub>O)."
+        },
+        {
+          topic: "Denaturasi Enzim (No. 47)",
+          q: "Jika sampel hati dipanaskan hingga 80&deg;C sebelum ditetesi H<sub>2</sub>O<sub>2</sub>, maka reaksi yang terjadi adalah ....",
+          options: [
+            "Gelembung sangat banyak",
+            "Reaksi normal",
+            "Reaksi lebih cepat",
+            "Tidak ada gelembung karena enzim rusak",
+            "Reaksi menghasilkan warna biru"
+          ],
+          k: encodeKey(3),
+          formula: "Suhu Tinggi (&gt;60&deg;C) &rarr; Denaturasi Protein Enzim",
+          steps: "Enzim tersusun atas protein yang tidak tahan suhu tinggi. Pemanasan hingga 80&deg;C merusak struktur sisi aktif enzim (denaturasi) sehingga tidak ada gelembung gas yang terbentuk."
+        },
+        {
+          topic: "Fungsi Mitosis (No. 48)",
+          q: "Seorang siswa terluka dan kulitnya membentuk jaringan baru dalam beberapa hari. Proses pembelahan yang terjadi terutama adalah mitosis. Hal ini menunjukkan bahwa ....",
+          options: [
+            "Mitosis menghasilkan gamet",
+            "Mitosis menghasilkan sel-sel tubuh baru",
+            "Meiosis terjadi sangat cepat",
+            "Meiosis memperbaiki jaringan",
+            "Mitosis menurunkan jumlah kromosom"
+          ],
+          k: encodeKey(1),
+          formula: "Mitosis pada Sel Somatik &rarr; Membentuk Sel Tubuh Baru",
+          steps: "Pembelahan mitosis terjadi pada sel-sel tubuh (somatik) untuk menghasilkan sel-sel tubuh baru yang identik dalam proses pertumbuhan maupun perbaikan jaringan luka."
+        },
+        {
+          topic: "Pengaruh pH terhadap Enzim (No. 49)",
+          q: "Jika pH terlalu asam atau basa, maka aktivitas katalase akan ....",
+          options: [
+            "Meningkat tajam",
+            "Tetap sama",
+            "Menurun atau berhenti",
+            "Menghasilkan katalase baru",
+            "Tidak terpengaruh"
+          ],
+          k: encodeKey(2),
+          formula: "pH Ekstrem (Terlalu Asam / Basa) &rarr; Denaturasi Enzim",
+          steps: "Enzim katalase bekerja optimum pada pH netral (~7). Lingkungan yang terlalu asam atau terlalu basa mengubah muatan dan struktur sisi aktif protein enzim sehingga aktivitasnya menurun atau berhenti."
+        },
+        {
+          topic: "Tempat Reaksi Terang Fotosintesis (No. 50)",
+          q: "Seorang peneliti ingin mengetahui lokasi utama terjadinya reaksi terang pada tumbuhan hijau. Jika dia menggunakan mikroskop elektron untuk mengamati organel sel, maka bagian yang perlu diperhatikan adalah ....",
+          options: [
+            "Stomata",
+            "Sitoplasma",
+            "Mitokondria",
+            "Stroma",
+            "Tilakoid (Grana)"
+          ],
+          k: encodeKey(4),
+          formula: "Kloroplas: Tilakoid/Grana (Reaksi Terang) &nbsp;|&nbsp; Stroma (Reaksi Gelap)",
+          steps: "Di dalam kloroplas, pigmen klorofil dan sistem transpor elektron reaksi terang terletak pada membran tilakoid yang tersusun bertumpuk membentuk grana."
+        }
+      ];
+
+      const rawQuestions = [...imageQuestions, ...textQuestions];
+
+      // Fisher-Yates Shuffle dasar
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      // Acak urutan soal sekaligus acak susunan pilihan jawaban PG (A-E)
+      function prepareQuizData(list) {
+        const shuffledQuestions = shuffleArray(list);
+        return shuffledQuestions.map(function (item) {
+          const origCorrectIdx = decodeKey(item.k);
+          const pairedOptions = item.options.map(function (optText, idx) {
+            return {
+              text: optText,
+              isCorrect: idx === origCorrectIdx
+            };
+          });
+          const shuffledOptions = shuffleArray(pairedOptions);
+          const newCorrectIdx = shuffledOptions.findIndex(function (opt) {
+            return opt.isCorrect;
+          });
+
+          return {
+            imgBase: item.imgBase || "",
+            topic: item.topic,
+            q: item.q,
+            options: shuffledOptions.map(function (opt) { return opt.text; }),
+            k: encodeKey(newCorrectIdx),
+            formula: item.formula,
+            steps: item.steps
+          };
+        });
+      }
+
+      let questions = prepareQuizData(rawQuestions);
+      const letters = ["A", "B", "C", "D", "E"];
+      let currentIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let revealedQuestions = new Array(questions.length).fill(false);
+      let isSubmitted = false;
+      let studyMode = false;
+
+      const elWelcomePopup = document.getElementById("welcomePopup");
+      const elBtnClosePopup = document.getElementById("btnClosePopup");
+      const elBtnStartQuiz = document.getElementById("btnStartQuiz");
+      const elBtnOpenDonate = document.getElementById("btnOpenDonate");
+
+      const elResultScreen = document.getElementById("resultScreen");
+      const elQuizMainGrid = document.getElementById("quizMainGrid");
+      const elMobileToolbar = document.getElementById("mobileToolbar");
+
+      const elQuestionBadge = document.getElementById("questionBadge");
+      const elQuestionTopic = document.getElementById("questionTopic");
+      const elQuestionImageBox = document.getElementById("questionImageBox");
+      const elQuestionImage = document.getElementById("questionImage");
+      const elImgMissingHint = document.getElementById("imgMissingHint");
+      const elImgMissingFilename = document.getElementById("imgMissingFilename");
+      const elQuestionText = document.getElementById("questionText");
+      const elOptionsList = document.getElementById("optionsList");
+      const elFinishPrompt = document.getElementById("finishPrompt");
+      const elFinishPromptText = document.getElementById("finishPromptText");
+      const elBtnPromptSeeScore = document.getElementById("btnPromptSeeScore");
+
+      const elExplanationBox = document.getElementById("explanationBox");
+      const elFormulaText = document.getElementById("formulaText");
+      const elExplanationSteps = document.getElementById("explanationSteps");
+      const elNavGrid = document.getElementById("navGrid");
+
+      const elProgressFill = document.getElementById("progressFill");
+      const elAnsweredLabel = document.getElementById("answeredLabel");
+      const elPercentLabel = document.getElementById("percentLabel");
+      const elMobileProgressFill = document.getElementById("mobileProgressFill");
+      const elMobileAnsweredLabel = document.getElementById("mobileAnsweredLabel");
+      const elMobilePercentLabel = document.getElementById("mobilePercentLabel");
+
+      const elBtnPrev = document.getElementById("btnPrev");
+      const elBtnNext = document.getElementById("btnNext");
+      const elBtnNextLabel = document.getElementById("btnNextLabel");
+      const elBtnCheckSingle = document.getElementById("btnCheckSingle");
+      const elBtnToggleStudy = document.getElementById("btnToggleStudy");
+      const elStudyBtnLabel = document.getElementById("studyBtnLabel");
+      const elBtnHeaderGrade = document.getElementById("btnHeaderGrade");
+      const elHeaderGradeLabel = document.getElementById("headerGradeLabel");
+
+      const elSidebarDrawer = document.getElementById("sidebarDrawer");
+      const elBtnOpenNavDrawer = document.getElementById("btnOpenNavDrawer");
+      const elBtnCloseNavDrawer = document.getElementById("btnCloseNavDrawer");
+      const elBtnDrawerSeeScore = document.getElementById("btnDrawerSeeScore");
+      const elBtnDrawerReset = document.getElementById("btnDrawerReset");
+      const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
+      const elBtnResetFromResult = document.getElementById("btnResetFromResult");
+
+      // Loader gambar otomatis untuk mendukung ekstensi .png, .PNG, .jpg, .JPG, .jpeg, .JPEG
+      const imageExtensions = [".png", ".PNG", ".jpg", ".JPG", ".jpeg", ".JPEG"];
+      function loadQuestionImageWithFallback(baseName) {
+        let extIndex = 0;
+        elQuestionImageBox.classList.add("visible");
+        elQuestionImage.style.display = "block";
+        elImgMissingHint.style.display = "none";
+        elImgMissingFilename.innerHTML = `Letakkan file <strong>${baseName}.png / .jpg / .jpeg</strong> di folder yang sama`;
+
+        function tryNextExtension() {
+          if (extIndex >= imageExtensions.length) {
+            elQuestionImage.style.display = "none";
+            elImgMissingHint.style.display = "flex";
+            return;
+          }
+          const candidateSrc = baseName + imageExtensions[extIndex];
+          extIndex++;
+          elQuestionImage.src = candidateSrc;
+        }
+
+        elQuestionImage.onload = function () {
+          elQuestionImage.style.display = "block";
+          elImgMissingHint.style.display = "none";
+        };
+
+        elQuestionImage.onerror = function () {
+          tryNextExtension();
+        };
+
+        tryNextExtension();
+      }
+
+      function openWelcomePopup() {
+        elWelcomePopup.classList.add("open");
+      }
+
+      function closeWelcomePopup() {
+        elWelcomePopup.classList.remove("open");
+      }
+
+      elBtnClosePopup.addEventListener("click", closeWelcomePopup);
+      elBtnStartQuiz.addEventListener("click", closeWelcomePopup);
+      elBtnOpenDonate.addEventListener("click", openWelcomePopup);
+      elWelcomePopup.addEventListener("click", function (e) {
+        if (e.target === elWelcomePopup) closeWelcomePopup();
+      });
+
+      elBtnOpenNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.add("mobile-open");
+      });
+
+      elBtnCloseNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.remove("mobile-open");
+      });
+
+      elSidebarDrawer.addEventListener("click", function (e) {
+        if (e.target === elSidebarDrawer) {
+          elSidebarDrawer.classList.remove("mobile-open");
+        }
+      });
+
+      function getCheckSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      function getCrossSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      }
+
+      function showResultScreen() {
+        isSubmitted = true;
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        let correct = 0;
+        let wrong = 0;
+        let empty = 0;
+
+        userAnswers.forEach(function (ans, idx) {
+          const correctIdx = decodeKey(questions[idx].k);
+          if (ans === null) {
+            empty++;
+          } else if (ans === correctIdx) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        });
+
+        const score = Math.round((correct / questions.length) * 100);
+        document.getElementById("scoreValue").textContent = score;
+        document.getElementById("correctCount").textContent = `${correct} Benar`;
+        document.getElementById("wrongCount").textContent = `${wrong} Salah`;
+        document.getElementById("emptyCount").textContent = `${empty} Kosong`;
+
+        let predicate = "Perlu Latihan Lagi";
+        if (score >= 90) predicate = "Sangat Memuaskan";
+        else if (score >= 75) predicate = "Tuntas & Baik";
+        else if (score >= 60) predicate = "Cukup Baik";
+        document.getElementById("gradePredicate").textContent = predicate;
+
+        elQuizMainGrid.style.display = "none";
+        elMobileToolbar.style.display = "none";
+        elResultScreen.classList.add("visible");
+        elHeaderGradeLabel.textContent = "Lihat Nilai";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function returnToQuizReview(targetIndex) {
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+        currentIndex = typeof targetIndex === "number" ? targetIndex : 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetAll() {
+        questions = prepareQuizData(rawQuestions);
+        currentIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        revealedQuestions = new Array(questions.length).fill(false);
+        isSubmitted = false;
+        studyMode = false;
+        elBtnToggleStudy.classList.remove("active");
+        elStudyBtnLabel.textContent = "Pembahasan";
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+
+        updateProgress();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderNavGrid() {
+        elNavGrid.innerHTML = "";
+        questions.forEach(function (_, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-num";
+          btn.textContent = idx + 1;
+          if (idx === currentIndex) btn.classList.add("current");
+
+          if (isSubmitted) {
+            const correctIdx = decodeKey(questions[idx].k);
+            if (userAnswers[idx] === correctIdx) {
+              btn.classList.add("graded-correct");
+            } else if (userAnswers[idx] !== null) {
+              btn.classList.add("graded-wrong");
+            }
+          } else if (userAnswers[idx] !== null) {
+            btn.classList.add("answered");
+          }
+
+          btn.addEventListener("click", function () {
+            currentIndex = idx;
+            elSidebarDrawer.classList.remove("mobile-open");
+            renderQuestion();
+          });
+          elNavGrid.appendChild(btn);
+        });
+      }
+
+      function updateProgress() {
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const pct = Math.round((answeredCount / questions.length) * 100);
+
+        elProgressFill.style.width = `${pct}%`;
+        elAnsweredLabel.textContent = `${answeredCount} / ${questions.length} Terjawab`;
+        elPercentLabel.textContent = `${pct}%`;
+
+        elMobileProgressFill.style.width = `${pct}%`;
+        elMobileAnsweredLabel.textContent = `${answeredCount}/${questions.length} Terjawab`;
+        elMobilePercentLabel.textContent = `${pct}%`;
+      }
+
+      function renderQuestion() {
+        const item = questions[currentIndex];
+        const correctIdx = decodeKey(item.k);
+        const selected = userAnswers[currentIndex];
+        const showKey = isSubmitted || studyMode || revealedQuestions[currentIndex];
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const allAnswered = answeredCount === questions.length;
+        const isLastQuestion = currentIndex === questions.length - 1;
+
+        elQuestionBadge.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+        elQuestionTopic.textContent = item.topic;
+
+        // Tampilkan gambar jika soal memiliki imgBase (mencoba .png, .jpg, .jpeg otomatis)
+        if (item.imgBase) {
+          loadQuestionImageWithFallback(item.imgBase);
+        } else {
+          elQuestionImage.onload = null;
+          elQuestionImage.onerror = null;
+          elQuestionImageBox.classList.remove("visible");
+          elQuestionImage.removeAttribute("src");
+        }
+
+        elQuestionText.innerHTML = item.q;
+
+        elOptionsList.innerHTML = "";
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+
+          let statusIcon = "";
+
+          if (showKey) {
+            btn.classList.add("locked");
+            if (optIdx === correctIdx) {
+              btn.classList.add("correct");
+              statusIcon = getCheckSvg();
+            } else if (selected === optIdx && selected !== correctIdx) {
+              btn.classList.add("wrong");
+              statusIcon = getCrossSvg();
+            }
+          } else if (selected === optIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span class="option-label">${optText}</span>
+            <span class="option-status-icon">${statusIcon}</span>
+          `;
+
+          btn.addEventListener("click", function () {
+            if (isSubmitted) return;
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          });
+
+          elOptionsList.appendChild(btn);
+        });
+
+        if (!isSubmitted && (allAnswered || (isLastQuestion && selected !== null))) {
+          elFinishPromptText.textContent = allAnswered
+            ? `Seluruh ${questions.length} soal telah terjawab. Lanjut untuk melihat nilai akhir?`
+            : `Kamu sudah di soal terakhir (${answeredCount}/${questions.length} terjawab).`;
+          elFinishPrompt.classList.add("visible");
+        } else {
+          elFinishPrompt.classList.remove("visible");
+        }
+
+        if (showKey) {
+          elFormulaText.innerHTML = `Konsep: ${item.formula}`;
+          elExplanationSteps.innerHTML = `<strong>Kunci (${letters[correctIdx]}):</strong> ${item.steps}`;
+          elExplanationBox.classList.add("visible");
+        } else {
+          elExplanationBox.classList.remove("visible");
+        }
+
+        elBtnPrev.disabled = currentIndex === 0;
+
+        if (isLastQuestion) {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.add("success");
+          elBtnNextLabel.textContent = "Lihat Nilai";
+        } else {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.remove("success");
+          elBtnNextLabel.textContent = "Selanjutnya";
+        }
+
+        renderNavGrid();
+      }
+
+      elBtnPrev.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      elBtnNext.addEventListener("click", function () {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResultScreen();
+        }
+      });
+
+      elBtnCheckSingle.addEventListener("click", function () {
+        revealedQuestions[currentIndex] = !revealedQuestions[currentIndex];
+        renderQuestion();
+      });
+
+      elBtnToggleStudy.addEventListener("click", function () {
+        studyMode = !studyMode;
+        elBtnToggleStudy.classList.toggle("active", studyMode);
+        elStudyBtnLabel.textContent = studyMode ? "Pembahasan Aktif" : "Pembahasan";
+        if (elResultScreen.classList.contains("visible")) {
+          returnToQuizReview(currentIndex);
+        } else {
+          renderQuestion();
+        }
+      });
+
+      elBtnHeaderGrade.addEventListener("click", showResultScreen);
+      elBtnPromptSeeScore.addEventListener("click", showResultScreen);
+      elBtnDrawerSeeScore.addEventListener("click", showResultScreen);
+
+      elBtnReviewAnswers.addEventListener("click", function () { returnToQuizReview(0); });
+      elBtnResetFromResult.addEventListener("click", resetAll);
+      elBtnDrawerReset.addEventListener("click", resetAll);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (elWelcomePopup.classList.contains("open")) {
+            closeWelcomePopup();
+            return;
+          }
+          if (elSidebarDrawer.classList.contains("mobile-open")) {
+            elSidebarDrawer.classList.remove("mobile-open");
+            return;
+          }
+        }
+        if (elWelcomePopup.classList.contains("open") || elResultScreen.classList.contains("visible")) return;
+
+        if (e.key === "ArrowRight") {
+          if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            showResultScreen();
+          }
+        } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        } else if (!isSubmitted && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const keyUpper = e.key.toUpperCase();
+          const optIdx = letters.indexOf(keyUpper);
+          if (optIdx !== -1) {
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          }
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        openWelcomePopup();
+      });
+
+      updateProgress();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>

@@ -2077,6 +2077,25 @@
       const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
       const elBtnResetFromResult = document.getElementById("btnResetFromResult");
 
+      // Deteksi perangkat HP / layar mobile
+      function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
+      }
+
+      // Masuk mode Fullscreen otomatis khusus HP
+      function enterMobileFullscreen() {
+        if (!isMobileDevice()) return;
+        const docEl = document.documentElement;
+        const isCurrentlyFs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!isCurrentlyFs) {
+          if (docEl.requestFullscreen) {
+            docEl.requestFullscreen().catch(function () {});
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          }
+        }
+      }
+
       // Loader gambar otomatis untuk mendukung ekstensi .png, .PNG, .jpg, .JPG, .jpeg, .JPEG
       const imageExtensions = [".png", ".PNG", ".jpg", ".JPG", ".jpeg", ".JPEG"];
       function loadQuestionImageWithFallback(baseName) {
@@ -2115,6 +2134,7 @@
 
       function closeWelcomePopup() {
         elWelcomePopup.classList.remove("open");
+        enterMobileFullscreen();
       }
 
       elBtnClosePopup.addEventListener("click", closeWelcomePopup);

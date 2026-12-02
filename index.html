@@ -117,6 +117,11 @@
       flex-wrap: wrap;
     }
 
+    /* Tombol khusus mobile disembunyikan di desktop */
+    .mobile-only-btn {
+      display: none;
+    }
+
     /* Neumorphic Buttons */
     .neu-btn {
       border: none;
@@ -843,10 +848,14 @@
         font-size: 0.75rem;
       }
 
+      .mobile-only-btn {
+        display: inline-flex;
+      }
+
       .header-actions {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
       }
 
@@ -1110,6 +1119,13 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="neu-btn mobile-only-btn" id="btnMobileFullscreen" title="Mode Layar Penuh">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span id="fsBtnLabel">Layar Penuh</span>
+        </button>
+
         <button type="button" class="neu-btn" id="btnOpenDonate" title="Buka QR Donasi & Kredit">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -2031,6 +2047,8 @@
       const elBtnClosePopup = document.getElementById("btnClosePopup");
       const elBtnStartQuiz = document.getElementById("btnStartQuiz");
       const elBtnOpenDonate = document.getElementById("btnOpenDonate");
+      const elBtnMobileFullscreen = document.getElementById("btnMobileFullscreen");
+      const elFsBtnLabel = document.getElementById("fsBtnLabel");
 
       const elResultScreen = document.getElementById("resultScreen");
       const elQuizMainGrid = document.getElementById("quizMainGrid");
@@ -2077,6 +2095,56 @@
       const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
       const elBtnResetFromResult = document.getElementById("btnResetFromResult");
 
+      // Deteksi perangkat HP / layar mobile
+      function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
+      }
+
+      // Masuk mode Fullscreen khusus HP
+      function enterMobileFullscreen() {
+        if (!isMobileDevice()) return;
+        const docEl = document.documentElement;
+        const isCurrentlyFs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!isCurrentlyFs) {
+          if (docEl.requestFullscreen) {
+            docEl.requestFullscreen().catch(function () {});
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          }
+        }
+      }
+
+      // Toggle Fullscreen lewat tombol header HP
+      function toggleMobileFullscreen() {
+        const docEl = document.documentElement;
+        const isCurrentlyFs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!isCurrentlyFs) {
+          enterMobileFullscreen();
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      }
+
+      if (elBtnMobileFullscreen) {
+        elBtnMobileFullscreen.addEventListener("click", toggleMobileFullscreen);
+      }
+
+      ["fullscreenchange", "webkitfullscreenchange"].forEach(function (evtName) {
+        document.addEventListener(evtName, function () {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (elFsBtnLabel) {
+            elFsBtnLabel.textContent = isFs ? "Keluar Penuh" : "Layar Penuh";
+          }
+          if (elBtnMobileFullscreen) {
+            elBtnMobileFullscreen.classList.toggle("active", isFs);
+          }
+        });
+      });
+
       // Loader gambar otomatis untuk mendukung ekstensi .png, .PNG, .jpg, .JPG, .jpeg, .JPEG
       const imageExtensions = [".png", ".PNG", ".jpg", ".JPG", ".jpeg", ".JPEG"];
       function loadQuestionImageWithFallback(baseName) {
@@ -2115,6 +2183,7 @@
 
       function closeWelcomePopup() {
         elWelcomePopup.classList.remove("open");
+        enterMobileFullscreen();
       }
 
       elBtnClosePopup.addEventListener("click", closeWelcomePopup);
